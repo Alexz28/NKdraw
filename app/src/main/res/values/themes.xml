@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema base del sistema (sin AppCompat ni Material Components): la UI es 100 % Compose. -->
+    <style name="Theme.NKdraw" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/nk_background</item>
+        <item name="android:colorBackground">@color/nk_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

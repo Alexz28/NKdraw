@@ -1,0 +1,108 @@
+name: Build NKdraw APK
+
+# Compila NKdraw con Gradle dentro de un runner de GitHub Actions y publica el APK Debug
+# como artifact descargable. GitHub no genera el APK "por sí solo": lo hace ./gradlew aquí.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # ejecución manual desde la pestaña Actions
+
+# Permisos mínimos: solo lectura del repositorio.
+permissions:
+  contents: read
+
+# Si se suben varios cambios seguidos, se cancela la compilación anterior de la misma rama.
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  APK_PATH: app/build/outputs/apk/debug/app-debug.apk
+
+jobs:
+  build-debug-apk:
+    name: Compilar APK Debug
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v7
+
+      # AGP 9.5 requiere JDK 17 como mínimo.
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Instala las herramientas de línea de comandos y acepta las licencias del SDK.
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v4
+
+      # compileSdk = 37 -> paquete "platforms;android-37.0"; AGP 9.5 usa Build Tools 36.0.0.
+      # Si la preinstalación fallara, Gradle descarga los componentes que falten (licencias ya aceptadas).
+      - name: Instalar plataforma y herramientas de Android
+        run: |
+          set -eu
+          if ! sdkmanager --install "platforms;android-37.0" "build-tools;36.0.0"; then
+            echo "::warning::sdkmanager no pudo preinstalar los componentes; Gradle intentará descargarlos."
+          fi
+
+      # Caché de Gradle (proveedor "basic": de código abierto y válido para repositorios privados).
+      # También valida automáticamente el JAR del Gradle Wrapper.
+      - name: Configurar Gradle y caché
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      # Al subir desde Windows el script puede perder el permiso de ejecución o traer finales CRLF.
+      - name: Preparar Gradle Wrapper
+        run: |
+          sed -i 's/\r$//' gradlew
+          chmod +x gradlew
+          ./gradlew --version
+
+      - name: Compilar APK Debug
+        run: ./gradlew --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Verificar que el APK existe
+        run: |
+          set -eu
+          if [ ! -s "$APK_PATH" ]; then
+            echo "::error::No se generó el APK esperado en $APK_PATH"
+            echo "APK encontrados en app/build/outputs:"
+            find app/build/outputs -name '*.apk' 2>/dev/null || true
+            exit 1
+          fi
+          ls -lh "$APK_PATH"
+
+      # Se publica en cuanto el APK existe, antes de las comprobaciones de calidad, para que un
+      # fallo de lint o de tests nunca impida descargar la aplicación compilada.
+      - name: Publicar APK como artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: NKdraw-debug-apk
+          path: ${{ env.APK_PATH }}
+          if-no-files-found: error
+          retention-days: 7
+
+      # Si alguna prueba falla, el job queda en rojo (el APK ya fue publicado).
+      - name: Pruebas unitarias
+        run: ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest
+
+      # Lint informativo: sus hallazgos quedan en el informe, sin bloquear la entrega.
+      - name: Análisis Lint
+        continue-on-error: true
+        run: ./gradlew --no-daemon --stacktrace :app:lintDebug
+
+      - name: Publicar informes de pruebas y Lint
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: NKdraw-reports
+          path: |
+            app/build/reports/lint-results-debug.html
+            app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: ignore
+          retention-days: 7

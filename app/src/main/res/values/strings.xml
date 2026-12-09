@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NKdraw</string>
+    <string name="brand_mw">MW</string>
+    <string name="logo_description">Logotipo MW</string>
+
+    <!-- Navegación -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_settings">Configuración</string>
+
+    <!-- Inicio -->
+    <string name="donate">Donar</string>
+    <string name="start">Empezar</string>
+    <string name="start_hint">Elegí una imagen y calcala con la cámara.</string>
+    <string name="loading_image">Cargando imagen…</string>
+    <string name="close">Cerrar</string>
+    <string name="accept">Aceptar</string>
+
+    <!-- Donación: el texto debe respetarse exactamente; %1$s es el alias -->
+    <string name="donation_message">Si queres apoyar al creador del proyecto para traer mas aplicaciones como estas podes donar siempre a este Alias \"%1$s\".\n\npagate la gaseosa no seas rata jajajaj</string>
+
+    <!-- Configuración -->
+    <string name="settings_title">Configuración</string>
+    <string name="settings_identity">Identidad</string>
+    <string name="settings_version">Versión</string>
+    <string name="settings_camera_permission">Permiso de cámara</string>
+    <string name="permission_granted">Concedido</string>
+    <string name="permission_not_granted">No concedido</string>
+    <string name="permission_will_be_requested">Se solicitará al iniciar un calco.</string>
+    <string name="settings_privacy_title">Privacidad</string>
+    <string name="settings_privacy_body">Tus imágenes se procesan localmente en el teléfono. NKdraw no las guarda, no las sube a ningún servidor y funciona sin conexión a Internet.</string>
+
+    <!-- Permiso de cámara -->
+    <string name="permission_title">Se necesita la cámara</string>
+    <string name="permission_rationale">NKdraw usa la cámara trasera para mostrarte el papel en vivo junto con la imagen que elegiste. Sin este permiso no se puede iniciar el calco.</string>
+    <string name="permission_denied_settings">El permiso de cámara fue denegado. Podés activarlo desde los ajustes de la aplicación para poder calcar.</string>
+    <string name="permission_retry">Reintentar</string>
+    <string name="permission_open_settings">Abrir ajustes</string>
+    <string name="permission_cancel">Cancelar</string>
+
+    <!-- Errores -->
+    <string name="image_error_title">No se pudo cargar la imagen</string>
+    <string name="image_error_message">El archivo no se pudo leer o es demasiado grande para este teléfono. Probá con otra imagen.</string>
+    <string name="camera_error">No se pudo iniciar la cámara trasera.</string>
+
+    <!-- Pantalla de calco -->
+    <string name="trace_finish">Finalizar</string>
+    <string name="finish_dialog_message">¿Querés finalizar la sesión de calco?</string>
+    <string name="finish_keep_drawing">Seguir dibujando</string>
+    <string name="finish_confirm">Finalizar</string>
+    <string name="mode_scale">Escala</string>
+    <string name="mode_opacity">Opacidad</string>
+    <string name="scale_detail">Detallar</string>
+    <string name="scale_camera">Cámara</string>
+    <string name="scale_image">Imagen</string>
+    <string name="opacity_label">Opacidad de la imagen</string>
+    <string name="opacity_value">%1$d%%</string>
+    <string name="controls_hide">Ocultar controles</string>
+    <string name="controls_show">Mostrar controles</string>
+</resources>

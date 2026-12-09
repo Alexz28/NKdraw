@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Icono adaptativo: el fondo coincide con el fondo del logo (#0C0B11) y el primer plano
+    es el logo.png ORIGINAL, sin modificar, con un inset del 10 % para que el glifo MW
+    quede dentro de la zona segura (círculo de 66 dp sobre el lienzo de 108 dp).
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground>
+        <inset
+            android:drawable="@drawable/logo"
+            android:inset="10%" />
+    </foreground>
+</adaptive-icon>

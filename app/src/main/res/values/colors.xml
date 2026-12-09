@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mismo color que el fondo del logo.png (#0C0B11): el logo se integra sin bordes visibles. -->
+    <color name="nk_background">#FF0C0B11</color>
+    <color name="ic_launcher_background">#FF0C0B11</color>
+</resources>

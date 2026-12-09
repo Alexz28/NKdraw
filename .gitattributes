@@ -1,0 +1,12 @@
+# Normaliza finales de línea y protege los binarios.
+* text=auto
+
+# Los scripts del wrapper deben conservar el formato de su plataforma.
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+
+# Binarios: nunca se tocan (en especial el logo original).
+*.png binary
+*.jpg binary
+*.jar binary
