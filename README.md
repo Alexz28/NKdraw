@@ -35,7 +35,7 @@ transparencia ajustable para que puedas copiarla a mano sobre una hoja de papel.
 | Jetpack Compose (BOM) + Material 3 | 2026.12.00 |
 | CameraX (`camera-compose`, `CameraXViewfinder`) | 1.7.0 |
 | Activity Compose / Lifecycle | 1.13.0 / 2.11.0 |
-| `minSdk` / `targetSdk` / `compileSdk` | 24 / 36 / 37 |
+| `minSdk` / `targetSdk` / `compileSdk` | 24 / 36 / 37.0 |
 
 Otros: Android Photo Picker (`PickVisualMedia`, sin pedir acceso a toda la galería), `graphicsLayer` y
 `detectTransformGestures` para los gestos. Sin Firebase, bases de datos, servidores ni analítica.
@@ -116,12 +116,13 @@ El APK **no se genera en tu computadora**: lo genera **GitHub Actions** ejecutan
 
 Cada vez que subís cambios a la rama `main`, el workflow `.github/workflows/build-apk.yml`:
 
-1. Descarga el repositorio y prepara **JDK 17** y el **Android SDK** (plataforma API 37, Build Tools 36.0.0).
-2. Valida el Gradle Wrapper y configura la caché de Gradle.
-3. Ejecuta `./gradlew --no-daemon --stacktrace :app:assembleDebug`.
-4. Comprueba que exista `app/build/outputs/apk/debug/app-debug.apk` (si no existe, falla con un mensaje claro).
-5. Publica el APK como artifact **`NKdraw-debug-apk`** (se conserva 7 días).
-6. Después ejecuta las pruebas unitarias y Lint y publica sus informes en el artifact `NKdraw-reports`.
+1. Descarga el repositorio y prepara **JDK 17** y el **Android SDK** (plataforma API 37.0, Build Tools 36.0.0).
+2. La configuración `compileSdkMinor = 0` selecciona explícitamente la revisión 37.0 del SDK.
+3. Valida el Gradle Wrapper y configura la caché de Gradle.
+4. Ejecuta `./gradlew --no-daemon --stacktrace :app:assembleDebug`.
+5. Comprueba que exista `app/build/outputs/apk/debug/app-debug.apk` (si no existe, falla con un mensaje claro).
+6. Publica el APK como artifact **`NKdraw-debug-apk`** (se conserva 7 días).
+7. Después ejecuta las pruebas unitarias y Lint y publica sus informes en el artifact `NKdraw-reports`.
    Se ejecutan *después* de publicar el APK, para que un fallo de calidad nunca te impida descargar la app.
 
 ### Dónde está el APK

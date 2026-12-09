@@ -7,9 +7,11 @@ plugins {
 android {
     namespace = "com.mwprod.nkdraw"
 
-    // Las librerías AndroidX recientes exigen compilar contra el SDK más nuevo (API 37).
+    // Android 17 se publica como plataforma API 37.0.
+    // compileSdkMinor selecciona explícitamente la revisión menor del SDK.
     // targetSdk se mantiene en 36 para no activar cambios de comportamiento de Android 17.
     compileSdk = 37
+    compileSdkMinor = 0
 
     defaultConfig {
         applicationId = "com.mwprod.nkdraw"

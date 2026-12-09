@@ -40,14 +40,11 @@ jobs:
       - name: Preparar Android SDK
         uses: android-actions/setup-android@v4
 
-      # compileSdk = 37 -> paquete "platforms;android-37.0"; AGP 9.5 usa Build Tools 36.0.0.
-      # Si la preinstalación fallara, Gradle descarga los componentes que falten (licencias ya aceptadas).
+      # Android 17 se publica como API 37.0; compileSdkMinor = 0 selecciona esa revisión.
       - name: Instalar plataforma y herramientas de Android
         run: |
-          set -eu
-          if ! sdkmanager --install "platforms;android-37.0" "build-tools;36.0.0"; then
-            echo "::warning::sdkmanager no pudo preinstalar los componentes; Gradle intentará descargarlos."
-          fi
+          set -euo pipefail
+          sdkmanager --install "platforms;android-37.0" "build-tools;36.0.0"
 
       # Caché de Gradle (proveedor "basic": de código abierto y válido para repositorios privados).
       # También valida automáticamente el JAR del Gradle Wrapper.
