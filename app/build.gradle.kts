@@ -7,11 +7,10 @@ plugins {
 android {
     namespace = "com.mwprod.nkdraw"
 
-    // Android 17 se publica como plataforma API 37.0.
-    // compileSdkMinor selecciona explícitamente la revisión menor del SDK.
+    // Compose 1.13.1 exige Android API 37.1 como mínimo para compilar.
     // targetSdk se mantiene en 36 para no activar cambios de comportamiento de Android 17.
     compileSdk = 37
-    compileSdkMinor = 0
+    compileSdkMinor = 1
 
     defaultConfig {
         applicationId = "com.mwprod.nkdraw"
