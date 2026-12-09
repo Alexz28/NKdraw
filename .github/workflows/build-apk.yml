@@ -40,11 +40,34 @@ jobs:
       - name: Preparar Android SDK
         uses: android-actions/setup-android@v4
 
-      # Android 17 se publica como API 37.0; compileSdkMinor = 0 selecciona esa revisión.
-      - name: Instalar plataforma y herramientas de Android
+      # Android 17 API 37.0 se instala en platforms/android-37.0.
+      # Creamos también el alias android-37 porque algunas comprobaciones de AGP
+      # todavía buscan esa ruta aunque compileSdkMinor = 0 esté configurado.
+      - name: Instalar plataforma y preparar compatibilidad Android 37
         run: |
           set -euo pipefail
           sdkmanager --install "platforms;android-37.0" "build-tools;36.0.0"
+
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [ -z "$SDK_ROOT" ]; then
+            echo "::error::No se encontró ANDROID_HOME ni ANDROID_SDK_ROOT."
+            exit 1
+          fi
+
+          PLATFORM_DIR="$SDK_ROOT/platforms"
+          if [ ! -d "$PLATFORM_DIR/android-37.0" ]; then
+            echo "::error::No se instaló Android SDK Platform 37.0."
+            ls -la "$PLATFORM_DIR" || true
+            exit 1
+          fi
+
+          if [ ! -e "$PLATFORM_DIR/android-37" ]; then
+            ln -s android-37.0 "$PLATFORM_DIR/android-37"
+          fi
+
+          echo "Plataformas Android 37 disponibles:"
+          ls -ld "$PLATFORM_DIR"/android-37*
+          test -f "$PLATFORM_DIR/android-37/android.jar"
 
       # Caché de Gradle (proveedor "basic": de código abierto y válido para repositorios privados).
       # También valida automáticamente el JAR del Gradle Wrapper.
